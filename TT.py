@@ -1,135 +1,119 @@
 import csv
 import random
 
-with open('Top Trumps - Skyscrapers.csv', mode ='r') as file:
-  csvFile = csv.DictReader(file)
-  all_cards = list(csvFile)
+with open('Skyscrapers.csv', mode ='r') as file:
+  csvfile = csv.DictReader(file)
+  allcards = list(csvfile)
 
-
-
-print("Welcome to the Top Trumps Game, Skyscrapers theme")
+print('Welcome to the Top Trumps Game, The theme is skyscrapers')
 print('Make your choices wisely and try to win all the cards')
-print('Click Enter to begin')
-
+print('Click enter to begin')
 input()
 
 
 
+def displaycard(card):
 
-def display_card(card):
-  # Display the attributes of a card
-  # A card is a dictionary with several attributes
-
-  max_chars = 0
+  maxchar = 0
+  for keys in card:
+    if len(keys) > maxchar:
+      maxchar = len(keys)
   
   for keys in card:
-    if len(keys) > max_chars:
-      max_chars = len(keys)
+    print(keys, (maxchar - len(keys)) * ' ', ': ', card[keys])
   
-  for keys in card:
-    print(keys, (max_chars-len(keys))*' ', ': ', card[keys])
-  
-def determine_winner(m1, m2, order = 1):
-  # Explain why this concise code is useful
+def detwinner(m1, m2, order = 1):
   dct = {'player': m1, 'computer': m2}
-  v = list(dct.values())
-  k = list(dct.keys())
-
+  va = list(dct.values())
+  ky = list(dct.keys())
+  
   if m1 == m2:
     return 'draw'
+  
   else:
     if order == 1:
-      return k[v.index(max(v))]
+      return ky[va.index(max(v))]
+    
     else:
-      return k[v.index(min(v))]
+      return ky[va.index(min(v))]
     
 
-random.shuffle(all_cards)
 
-comput_cards = all_cards[0::2]
-player_cards = all_cards[1::2]
-table_cards = []
-game_over = False
+random.shuffle(allcards)
+cpucards = allcards[0::2]
+pcards = allcards[1::2]
+tabcards = []
+gameover = False
 chance = 'player'
 
-# We need an identfier for each of the meaninful attributes
-#
-# We can create a new dictionary
-relevant_keys = list(all_cards[0].keys())
-relevant_keys = relevant_keys[2::]
 
-# Create a mapping dictionary
-# Short Cut : Long Key
-# for every key in the keys
-mapping_dict = {}
+relkeys = list(allcards[0].keys())
+relkeys = relkeys[2::]
 
-for key in relevant_keys:
-  mapping_dict[key[0]] = key
+
+mappingdct = {}
+
+for key in relkeys:
+  mappingdct[key[0]] = key
 
 input()
 
 
 
 
-while not game_over:
-
-  print('player cards: ', len(player_cards), 'computer cards: ', len(comput_cards), 'table_cards: ', len(table_cards))
+while not gameover:
   
-  player = player_cards.pop(0)
-  comput = comput_cards.pop(0)
+  print('Player cards: ', len(pcards), 'Computer cards: ',len(cpucards), 'Table cards: ', len(tabcards))
+  
+  player = pcards.pop(0)
+  cpu = cpucards.pop(0)
 
-  table_cards.append(player)
-  table_cards.append(comput)
+  tabcards.append(player)
+  tabcards.append(cpu)
 
   print()
-  print(f'It is now {chance}\'s chance')
+  print(f'It is now the {chance}\'s chance')
   print()
-
   print('Your (Player) card is ')
-  display_card(player)
+  displaycard(player)
   print()
 
   if chance == 'player':
-    # Determine which attribute
-    chosen_key = input('What is your choice?')
-    chance = 'computer'    
+    chosenkey = input('Choice?')
+    chance = 'cpu'    
 
   else:
-    # Choose a random attribute from the mapping directory
-    chosen_key = random.choice(list(mapping_dict.keys()))
+    chosenkey = random.choice(list(mappingdct.keys()))
     chance = 'player'
-
-  key_requested = mapping_dict[chosen_key]
-  value_player = player[key_requested]
-  value_comput = comput[key_requested]
+  krequested = [chosenkey]
+  vplayer = player(krequested)
+  vcpu = cpu[krequested]
   
-  print('Key of interest is ', key_requested)
-
-  if chosen_key in ['H','F', 'B']:
-    winner = determine_winner(float(value_player), float(value_comput)); 
+  print('Intrested key is... ', krequested)
+  if chosenkey in ['H','F','B']:
+    winner = detwinner(float(vplayer), float(vcpu)); 
   else:
-    winner = determine_winner(float(value_player), float(value_comput), 0); 
+    winner = detwinner(float(vplayer), float(vcpu), 0); 
     
   
-  print('Player ', key_requested, 'is', value_player)
-  print('Computer ', key_requested, 'is', value_comput)
+  print('Player ', krequested, 'is', vplayer)
+  print('Computer ', krequested, 'is', vcpu)
   print()
-  print('Winner is ... ', winner)
-  input()
+  print('Winner is ... ')
+  print(winner)
+  input() 
 
-  # Re-distribute the cards
-  # Notice, in case of DRAW, noone takes the cards. 
-
+  
   if winner == 'player':
-    player_cards.extend(table_cards)
-    table_cards.clear()
-  elif winner == 'computer':
-    comput_cards.extend(table_cards)
-    table_cards.clear()
+    pcards.extend(tabcards)
+    tabcards.clear()
+  elif winner == 'cpu':
+    cpucards.extend(table_cards)
+    tabcards.clear()
 
-  if len(player_cards) == 0:
+  if len(pcards) == 0:
     print('Computer Won')
-    game_over = True
-  elif len(comput_cards) == 0:
+    gameover = True
+  elif len(cpucards) == 0:
     print('Player Won')
-    game_over = True
+    gameover = True
