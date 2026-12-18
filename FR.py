@@ -3,24 +3,7 @@ import turtle
 t = turtle.Turtle()
 
 
-# square of side l, at x and y. 
 
-def square(x, y, l):
-  
-  
-  t.penup()
-  t.goto(x, y)
-  t.pendown()
-  t.goto(x+l, y)
-  t.goto(x+l, y+l)
-  t.goto(x, y+l)
-  t.goto(x, y)
-
-  if l > 10:
-    #square(x+l, y+l, l/2)
-    square(x + 3/4*l, y+ 1/4*l, l/2)
-    square(x - 1/4*l, y+ 1/4*l, l/2)
-    #square(x + 1/4*l, y- 1/2*l, l/2)
 
 def branch(sz, level):
   if level > 0:
