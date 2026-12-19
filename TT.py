@@ -86,7 +86,7 @@ while not gameover:
     chosenkey = random.choice(list(mappingdct.keys()))
     chance = 'player'
   krequested = [chosenkey]
-  vplayer = player(krequested)
+  vplayer = player[krequested]
   vcpu = cpu[krequested]
   
   print('Intrested key is... ', krequested)
