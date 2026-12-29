@@ -1,10 +1,11 @@
 import turtle
 
 t = turtle.Turtle()
-
+t.pencolor('green')
 def square(x, y, len):
   t.penup()
   t.goto(x, y)
+  t.hideturtle()
   t.pendown()
   t.goto(x+len, y)
   t.goto(x+len, y+len)
