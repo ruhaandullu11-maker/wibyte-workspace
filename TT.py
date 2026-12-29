@@ -25,17 +25,17 @@ def displaycard(card):
 def detwinner(m1, m2, order = 1):
   dct = {'player': m1, 'computer': m2}
   va = list(dct.values())
-  ky = list(dct.keys())
+  key = list(dct.keys())
   
   if m1 == m2:
     return 'draw'
   
   else:
     if order == 1:
-      return ky[va.index(max(v))]
+      return key[va.index(max(va))]
     
     else:
-      return ky[va.index(min(v))]
+      return key[va.index(min(va))]
     
 
 
@@ -49,16 +49,12 @@ chance = 'player'
 
 relkeys = list(allcards[0].keys())
 relkeys = relkeys[2::]
-
-
 mappingdct = {}
 
 for key in relkeys:
   mappingdct[key[0]] = key
 
 input()
-
-
 
 
 while not gameover:
@@ -74,28 +70,27 @@ while not gameover:
   print()
   print(f'It is now the {chance}\'s chance')
   print()
-  print('Your (Player) card is ')
+  print('Your card is: ')
   displaycard(player)
   print()
 
   if chance == 'player':
-    chosenkey = input('Choice?')
+    chosenkey = input('Choice? (H for height, B for Builtup Area, F for Floors)')
     chance = 'cpu'    
 
   else:
     chosenkey = random.choice(list(mappingdct.keys()))
     chance = 'player'
-  krequested = [chosenkey]
+  krequested = mappingdct[chosenkey]
   vplayer = player[krequested]
   vcpu = cpu[krequested]
   
-  print('Intrested key is... ', krequested)
+  print('Intrested key is...', krequested)
   if chosenkey in ['H','F','B']:
-    winner = detwinner(float(vplayer), float(vcpu)); 
+    winner = detwinner(float(vplayer), float(vcpu)) 
   else:
-    winner = detwinner(float(vplayer), float(vcpu), 0); 
+    winner = detwinner(float(vplayer), float(vcpu), 0) 
     
-  
   print('Player ', krequested, 'is', vplayer)
   print('Computer ', krequested, 'is', vcpu)
   print()
