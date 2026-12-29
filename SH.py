@@ -72,7 +72,8 @@ def analyze(tname, tdata):
 
   
   winnersset = set(winnerslist)
-
+  printline('')
+  printline('')
   printline('Reporting for ' + tname + '\n' )
   printline('Total Winners : ' + str(len(winnerslist)) + '\n')
   printline('Unique Winners : ' + str(len(winnersset)) + '\n')
