@@ -1,7 +1,7 @@
 import csv
 
-print("Welcome to the Sports Heros project")
-print('We are going to do some analysis on Wimbledon and French Open Men\'s singles champions')
+print('Welcome to Tennis analyze')
+print('We will do some analysis on Wimbledon and French Open Men\'s champions')
 print('Please see the file analysis.dat for the results')
 
 
@@ -34,7 +34,6 @@ def printtable(table):
       file.write(valuesline + '\n')
 
 
-
 def initialize():
   filename = 'analysis.dat'
 
@@ -64,8 +63,6 @@ def readcsvdata(tournamentname):
 
   
   
-
-
 def analyze(tname, tdata):
  
   winnerslist = []
@@ -74,87 +71,81 @@ def analyze(tname, tdata):
     winnerslist.append(winner['Champion'])
 
   
-  winnersset = set(winners_list)
+  winnersset = set(winnerslist)
 
   printline('Reporting for ' + tname + '\n' )
-  printline('Total Winners : ' + str(len(winners_list)) + '\n')
-  printline('Unique Winners : ' + str(len(winners_set)) + '\n')
+  printline('Total Winners : ' + str(len(winnerslist)) + '\n')
+  printline('Unique Winners : ' + str(len(winnersset)) + '\n')
 
   winnersinfolist = []  
   for player in winnersset:
      
     playerinfo = {}
-    selected = [chosen for chosen in tdata if chosen['Champion'] == player]
+    slctd = [chosen for chosen in tdata if chosen['Champion'] == player]
    
     playerinfo['Name'] = player
-    playerinfo['Country'] = selected[0]['Country']
-    playerinfo['' Won'] = len(selected)
-    playerinfo['Years Won'] = []
-    for kk in selected:
-      playerinfo['Years Won'].append(kk['Year'])
+    playerinfo['Country'] = slctd[0]['Country']
+    playerinfo['Won (Frequency)'] = len(slctd)
+    playerinfo['Won (Years)'] = []
+    for aa in slctd:
+      playerinfo['Won (Years)'].append(aa['Year'])
 
-    winners_info_list.append(player_info)
+    winnersinfolist.append(playerinfo)
 
-  print_table(winners_info_list)
+  printtable(winnersinfolist)
+
+  mtowinnersset = set()
+
+  for player in winnersset:
+    mtowinnersset.add(player)
+
+  for player in winnersset:
+    slctd = [chosen for chosen in winnersinfolist if chosen['Name'] == player]
+    if slctd[0]['Won (Frequency)'] == 1:
+      mtowinnersset.remove(player)
+
+  return winnersset, mtowinnersset
 
 
 
-  mto_winners_set = set()
+def companalysis(winnerset1, winnerset2):
 
-  for player in winners_set:
-    mto_winners_set.add(player)
+  winnerseor = winnerset1 | winnerset2
+  winnersboth = winnerset1 & winnerset2
+  winnersonce = winnerset1 - winnerset2
+  winnerstwice = winnerset2 - winnerset1
+  winnersonenotboth = winnerset1 ^ winnerset2
 
-  for player in winners_set:
-    selected = [chosen for chosen in winners_info_list if chosen['Name'] == player]
-    if selected[0]['Times Won'] == 1:
-      mto_winners_set.remove(player)
+  printline('Winners Either/Or: ' + str(len(winnerseor)) + '\n')
+  printline('These people are: \n')
+  printset(winnerseor)
+  
+  printline('Winners of Both: ' + str(len(winnersboth)) + '\n')
+  printline('These people are: \n')
+  printset(winnersboth)
+  
+  printline('Winners only once but not both: ' + str(len(winnersonenotboth)) + '\n')
+
+  printline('These people are: \n')
+  printset(winnersonenotboth)
 
   
-  return winners_set, mto_winners_set
-
-
-
-
-def comparative_analysis(winner_set1, winner_set2):
-
-  winners_eitheror = winner_set1 | winner_set2
-  winners_both = winner_set1 & winner_set2
-  winners_only1 = winner_set1 - winner_set2
-  winners_only2 = winner_set2 - winner_set1
-  winners_onlyone_notboth = winner_set1 ^ winner_set2
-
-  print_line('Winners (Either/Or): ' + str(len(winners_eitheror)) + '\n')
-  print_line('These are: \n')
-  print_set(winners_eitheror)
-  
-  print_line('Winners (Both): ' + str(len(winners_both)) + '\n')
-  print_line('These are: \n')
-  print_set(winners_both)
-  
-  print_line('Winners (Only 1, not both): ' + str(len(winners_onlyone_notboth)) + '\n')
-
-  print_line('These are: \n')
-  print_set(winners_onlyone_notboth)
+  printline('Winners of Wimbeldon: ' + str(len(winnersonce)) + '\n')
+  printline('These people are: \n')
+  printset(winnersonce)
 
   
-  print_line('Winners (Only Wimbledon, not French Open): ' + str(len(winners_only1)) + '\n')
-  print_line('These are: \n')
-  print_set(winners_only1)
+  printline('Winners of French Open: ' + str(len(winnerstwice)) + '\n')
+  printline('These people are: \n')
+  printset(winnerstwice)
 
-  
-  print_line('Winners (Only French Open, not Wimbledon): ' + str(len(winners_only2)) + '\n')
-  print_line('These are: \n')
-  print_set(winners_only2)
-  
 
-      
 initialize()
 
 
-wimbledon_data = readcsvdata('Wimbledon')
-frenchopen_data = readcsvdata('FrenchOpen')
+wimdata = readcsvdata('Wimbledon')
+fodata = readcsvdata('FrenchOpen')
 
-wimbledon_winners, wimbledon_mto_winners = analyze('Wimbledon', wimbledon_data)
-frenchopen_winners, frenchopen_mto_winners = analyze('French Open', frenchopen_data)
-
-comparative_analysis(wimbledon_winners, frenchopen_winners)
+wimwinners, wimmtowinners = analyze('Wimbledon', wimdata)
+fowinners, fomtowinners = analyze('French Open', fodata)
+companalysis(wimwinners, fowinners)
