@@ -98,14 +98,12 @@ while not gameover:
   print(winner)
   input() 
 
-  
   if winner == 'player':
     pcards.extend(tabcards)
     tabcards.clear()
   elif winner == 'cpu':
-    cpucards.extend(table_cards)
+    cpucards.extend(tabcards)
     tabcards.clear()
-
   if len(pcards) == 0:
     print('Computer Won')
     gameover = True
