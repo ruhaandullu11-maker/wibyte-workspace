@@ -32,7 +32,7 @@ def branch (size, lvl):
     t.right(30)
     t.forward(-size)
 
-# Please cancel the square function getting called with hashtag on the lines below
+
 t.goto(0, 0)
 square(-100, -100, 200)
 
